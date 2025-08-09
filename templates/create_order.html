@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Оформлення замовлення</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background-color: #1f2e45;
+            color: #e0e1dd;
+            font-family: 'Georgia', serif;
+        }
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        li {
+            padding: 5px 0;
+        }
+        form {
+            text-align: center;
+            margin-top: 20px;
+        }
+        button {
+            background-color: #3d5a80;
+            color: white;
+            padding: 10px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        button:hover {
+            background-color: #4ea8de;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/home" class="btn-rail">Головна</a>
+        <a href="/menu" class="btn-rail">Меню</a>
+        <a href="/create_order" class="btn-rail">Оформити замовлення</a>
+        <a href="/my_orders" class="btn-rail">Переглянути замовлення</a>
+        <a href="/reserved" class="btn-rail">Забронювати столик</a>
+        <a href="/register" class="btn-rail">Зареєструватися</a>
+        <a href="/login" class="btn-rail">Увійти</a>
+    </header>
+    <div class="kupespace">
+        <h2>Оформлення замовлення</h2>
+        {% if basket %}
+            <ul>
+                {% for name, count in basket.items() %}
+                    <li>{{ name }} — {{ count }} шт.</li>
+                {% endfor %}
+            </ul>
+            <form method="POST">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <button type="submit">Підтвердити замовлення</button>
+            </form>
+        {% else %}
+            <p>Ваш список замовлень пустий!</p>
+        {% endif %}
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="{{ url_for('menu') }}" class="back-button">← Назад до меню</a>
+        </div>
+
+    </div>
+</body>
+</html>

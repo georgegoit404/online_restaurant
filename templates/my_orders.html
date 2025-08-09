@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Мої замовлення</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background-color: #1f2e45;
+            color: #e0e1dd;
+            font-family: 'Georgia', serif;
+        }
+        .order-card {
+            background-color: #1b263b;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px auto;
+            max-width: 800px;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+        }
+        .order-card h3 {
+            margin-bottom: 10px;
+            color: #98c1d9;
+        }
+        .btn-detail {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: #3d5a80;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: background-color 0.3s ease;
+        }
+        .btn-detail:hover {
+            background-color: #4ea8de;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/home" class="btn-rail">Головна</a>
+        <a href="/menu" class="btn-rail">Меню</a>
+        <a href="/create_order" class="btn-rail">Оформити замовлення</a>
+        <a href="/my_orders" class="btn-rail">Переглянути замовлення</a>
+        <a href="/reserved" class="btn-rail">Забронювати столик</a>
+        <a href="/register" class="btn-rail">Зареєструватися</a>
+        <a href="/login" class="btn-rail">Увійти</a>
+    </header>
+
+    <div class="kupespace">
+        <h2 style="text-align:center;">Ваші замовлення</h2>
+        {% for order in us_orders %}
+            <div class="order-card">
+                <h3>Замовлення №{{ order.id }}</h3>
+                <p>Дата: {{ order.order_time }}</p>
+                <a href="/my_order/{{ order.id }}" class="btn-detail">Переглянути деталі</a>
+            </div>
+        {% else %}
+            <p>Немає замовлень 😢</p>
+        {% endfor %}
+    </div>
+</body>
+</html>

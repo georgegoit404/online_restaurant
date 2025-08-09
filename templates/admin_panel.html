@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Адмін-Панель</title>
+    <style>
+        body {
+            background-color: #0d1b2a;
+            color: #e0e1dd;
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .admin-link {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 24px;
+            background-color: #3d5a80;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            max-width: 300px;
+            transition: background-color 0.3s ease;
+        }
+
+        .admin-link:hover {
+            background-color: #4ea8de;
+        }
+    </style>
+</head>
+<body>
+    <h1>Панель Адміністратора</h1>
+    <a href="/menu_check" class="admin-link">Перевірка та редагування меню</a>
+    <a href="/reservations_check" class="admin-link">Перевірка та редагування бронювань</a>
+    <a href="/all_users" class="admin-link">Перегляд користувачів</a>
+    <a href="/add_position" class="admin-link">Додати нову позицію</a>
+</body>
+</html>

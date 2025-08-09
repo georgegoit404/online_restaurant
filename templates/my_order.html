@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Деталі замовлення</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background-color: #1f2e45;
+            color: #e0e1dd;
+            font-family: 'Georgia', serif;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 6px;
+        }
+        strong {
+            color: #98c1d9;
+        }
+        button {
+            background-color: #3d5a80;
+            color: white;
+            padding: 10px 24px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        button:hover {
+            background-color: #4ea8de;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="/home" class="btn-rail">Головна</a>
+        <a href="/menu" class="btn-rail">Меню</a>
+        <a href="/create_order" class="btn-rail">Оформити замовлення</a>
+        <a href="/my_orders" class="btn-rail">Переглянути замовлення</a>
+        <a href="/reserved" class="btn-rail">Забронювати столик</a>
+        <a href="/register" class="btn-rail">Зареєструватися</a>
+        <a href="/login" class="btn-rail">Увійти</a>
+    </header>
+    <div class="kupespace">
+        <h2>Ваше замовлення №{{ order.id }}</h2>
+        <ul>
+            {% for name, quantity in order.order_list.items() %}
+                <li>{{ name }} — {{ quantity }} шт.</li>
+            {% endfor %}
+        </ul>
+        <p><strong>Дата:</strong> {{ order.order_time }}</p>
+        <p><strong>Сума:</strong> {{ total_price }} ₴</p>
+
+        <form method="post" action="/cancel_order/{{ order.id }}">
+            <button type="submit">Скасувати замовлення</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="{{ url_for('my_orders') }}" class="back-button">← Назад до замовлень</a>
+        </div>
+
+    </div>
+</body>
+</html>

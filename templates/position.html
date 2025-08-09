@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ position.name }} – Ресторан-Купе</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background-color: #0d1b2a;
+            font-family: 'Georgia', serif;
+            color: #e0e1dd;
+            margin: 0;
+            padding: 0;
+        }
+
+        .kupespace {
+            max-width: 800px;
+            margin: 60px auto;
+            background-color: #1b263b;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 32px;
+            color: #ffffff;
+        }
+
+        img.dish-photo {
+            max-width: 100%;
+            height: auto;
+            max-height: 400px;
+            display: block;
+            margin: 25px auto;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.4);
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        strong {
+            color: #98c1d9;
+        }
+
+        form {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        input[type="number"] {
+            width: 80px;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #3d5a80;
+            background-color: #243447;
+            color: white;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #3d5a80;
+            color: white;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-left: 10px;
+        }
+
+        button:hover {
+            background-color: #4ea8de;
+        }
+
+        .alert {
+            background-color: #4ea8de;
+            color: #0d1b2a;
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 600px;
+        }
+        .back-button {
+            display: inline-block;
+            background-color: #778da9;
+            color: white;
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-button:hover {
+            background-color: #a8c0d9;
+        }
+
+    </style>
+</head>
+<body>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="alert">{{ messages[-1] }}</div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="kupespace">
+        <h2>{{ position.name }} ({{ position.weight }})</h2>
+        <img src="{{ url_for('static', filename='menu/' + position.file_name) }}" alt="{{ position.name }}" class="dish-photo">
+
+        <p><strong>Інгредієнти:</strong> {{ position.ingredients }}</p>
+        <p><strong>Опис:</strong></p>
+        <p>{{ position.description }}</p>
+        <p><strong>Ціна:</strong> {{ position.price }} ₴</p>
+
+        <form method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <input type="hidden" name="name" value="{{ position.name }}">
+            <input type="number" name="num" value="1" min="1" required>
+            <button type="submit">Додати до замовлення</button>
+        </form>
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="{{ url_for('menu') }}" class="back-button">← Назад до меню</a>
+        </div>
+    </div>
+</body>
+</html>

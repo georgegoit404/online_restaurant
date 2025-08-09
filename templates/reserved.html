@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Бронювання столика</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            background-color: #0d1b2a;
+            color: #e0e1dd;
+            font-family: 'Georgia', serif;
+            padding: 40px;
+        }
+
+        .kupespace {
+            background-color: #1b263b;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 600px;
+            margin: 0 auto;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+        }
+
+        h2 {
+            text-align: center;
+            color: #e0e1dd;
+        }
+
+        select, input[type="datetime-local"], button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+        }
+
+        select, input[type="datetime-local"] {
+            background-color: #415a77;
+            color: #e0e1dd;
+        }
+
+        button {
+            background-color: #3d5a80;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #4ea8de;
+        }
+
+        h3 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .edit-btn {
+            background-color: #778da9;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        .edit-btn:hover {
+            background-color: #a8c0d9;
+        }
+
+        .flash-messages {
+            margin-bottom: 15px;
+        }
+
+        .flash-message {
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .flash-message.success {
+            background-color: #2a9d8f;
+            color: #ffffff;
+        }
+
+        .flash-message.error {
+            background-color: #e63946;
+            color: #ffffff;
+        }
+
+    </style>
+</head>
+<body>
+    <div class="kupespace">
+        <h2>Бронювання столика</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            <div class="flash-messages">
+              {% for category, message in messages %}
+                <div class="flash-message {{ category }}">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+
+        <form method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <label>Оберіть тип столика:</label>
+            <select name="table_type">
+                <option value="1-2">1-2 людини</option>
+                <option value="3-4">3-4 людини</option>
+                <option value="4+">Більше 4-х людей</option>
+            </select>
+
+            <label>Дата та час:</label>
+            <input type="datetime-local" name="time" required>
+
+            <button type="submit">Забронювати</button>
+        </form>
+        {% if message %}
+            <h3>{{ message }}</h3>
+        {% endif %}
+
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="{{ url_for('home') }}" class="back-button">← Назад на головну</a>
+        </div>
+
+        {% if reservation %}
+            <a href="{{ url_for('edit_reservation', reservation_id=reservation.id) }}" class="edit-btn">Редагувати</a>
+        {% endif %}
+    </div>
+</body>
+
+</html>

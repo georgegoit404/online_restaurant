@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PosAdd</title>
+</head>
+<body>
+<h1>Add Position</h1>
+    <form method="post" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+        <input type="text" name="name" placeholder="Name" required><br>
+        
+        <input type="file" name="img" accept="image/*" required><br>
+
+        <textarea name="ingredients" placeholder="Ingredients" required></textarea><br>
+
+        <textarea name="description" placeholder="Description" required></textarea><br>
+
+        <input type="number" name="price" placeholder="Price" required><br>
+
+        <input type="number" name="weight" placeholder="Weight" required><br>
+
+        <button type="submit">Add</button>
+    </form>
+</body>
+</html>
